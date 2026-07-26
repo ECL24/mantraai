@@ -284,7 +284,7 @@ ctx.fillRect(0, 0, canvas.width, canvas.height);
 }, 50);
 
 var dogeX = 50;
- var dogeY = 50;
+var dogeY = 50;
 setInterval(function() {
 var box = document.createElement('img');
 box.src = './assets/doge.png';
@@ -298,6 +298,9 @@ chaosContainer.appendChild(box);
 dogeX = (dogeX + 30) % (window.innerWidth - 300);
 dogeY = (dogeY + 30) % (window.innerHeight - 150);
 }, 200);
+setTimeout(function() {
+  box.remove();
+}, 10000);
 
 var rick = document.createElement('img');
 rick.src = './assets/rickroll-roll.gif';
