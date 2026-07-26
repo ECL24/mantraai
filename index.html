@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="favicon" href="./assets/favicon.webp" type="image/webp">
+<link rel="icon" href="./assets/favicon.webp" type="image/webp">
+<meta name="description" content="mantra ai - align your inner resonance">
+<meta name="og:image" content="https://ecl24.github.io/mantraai/assets/favicon.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantra-AI</title>
+<meta name="google-site-verification" content="googleb16c132a19297418" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400&display=swap');
+
+body, html {
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+background-color: #f7f4ee;
+font-family: 'Montserrat', sans-serif;
+color: #2b2b2b;
+overflow: hidden;
+}
+
+  .container {
+display: flex;
+flex-direction: column;
+align-items: center;
+ justify-content: center;
+height: 100vh;
+text-align: center;
+  }
+
+.title {
+font-family: 'Cinzel', serif;
+font-size: calc(2rem + 5vw);
+text-transform: uppercase;
+margin-bottom: 10px;
+color: #1a1a1a;
+ text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+font-size: calc(1.5rem + 0.5vw);
+letter-spacing: calc(0.11em + 0.2vw);
+margin-bottom: 70px;
+color: #7a756c;
+    font-weight: 300;
+}
+
+ .ascend-btn {
+background: linear-gradient(145deg, #252525, #121212);
+color: #e6e1d5;
+border: none;
+padding: 22px 45px;
+font-size: 0.95rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+border-radius: 20px;
+cursor: pointer;
+transition: all 0.4s ease;
+box-shadow: 
+inset -6px -6px 6px rgba(0, 0, 0, 0.7),
+    inset 6px 6px 6px rgb(52, 52, 52),
+0 0 0 6px #f7f4ee, 0 0 0 16px #b9af9d, 0 0 0 22px #f7f4ee, 0 0 0 28px #cfc8b9,0 0 0 31px #f7f4ee,0 0 0 34px #d8d4c7,0 0 0 34.75px #e0d3c5 ;
+outline: none;
+}
+
+.ascend-btn:hover {
+transform: scale(1.04);
+box-shadow:
+inset 6px 6px 12px rgba(0, 0, 0, 0.7),
+    inset -6px -6px 12px rgb(52, 52, 52),
+ 0 0 0 4px #f7f4ee, 0 0 0 12px #b9af9d, 0 0 0 16px #f7f4ee, 0 0 0 28px #cfc8b9,0 0 0 35px #f7f4ee,0 0 0 40px #d8d4c7,0 0 0 58px #e0d3c5;
+color: #ffffff;
+}
+
+#loader {
+display: none;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: #f7f4ee;
+z-index: 10;
+}
+
+ .spinner {
+width: 50px;
+height: 50px;
+border: 3px solid #e3ded3;
+border-top: 3px solid #1a1a1a;
+border-radius: 50%;
+animation: spin 1s linear infinite;
+margin-bottom: 20px;
+ }
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+#chaos-container {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+z-index: 9999;
+background: black;
+}
+
+#canvas {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+}
+
+.bg-exp {
+position: absolute;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+object-fit: cover;
+opacity: 0.6;
+z-index: 2;
+pointer-events: none;
+}
+
+.doge-msg {
+position: absolute;
+width: 50px;
+height: 50px;
+z-index: 9;
+}
+
+ 
+
+.doge-body {
+width: 50px;
+height: 50px;
+margin-right: 10px;
+}
+
+.rickroll-img {
+position: absolute;
+width: 250px;
+height: 250px;
+z-index: 150;
+border: 3px solid red;
+pointer-events: none;
+}
+
+.exp-pop {
+position: absolute;
+width: 200px;
+height: 200px;
+z-index: 80;
+pointer-events: none;
+transform: translate(-50%, -50%);
+}
+#shareBtn,#discordBtn {
+ 
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 1000;
+  border-radius: 10px;
+  padding: 0px;
+  margin: 0px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  background: #000000;
+
+}
+.icon {
+  padding: 10px;
+  width: 3rem;
+  height: 3rem;
+  margin: 0px;
+    display: block;
+  box-sizing: border-box;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+}
+
+button:hover .button_top {
+  transform: translateY(-0.33em);
+}
+
+button:active .button_top {
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main-ui">
+<h1 class="title">mantra ai</h1>
+<div class="subtitle">align your inner resonance</div>
+<button class="ascend-btn" id="startBtn">ascend your spirit</button>
+</div>
+
+<div id="loader">
+<div class="spinner"></div>
+<div style="letter-spacing: 0.2em; font-size: 0.8rem; text-transform: uppercase;">Elevating consciousness...</div>
+</div>
+
+<div id="chaos-container">
+  <button id="shareBtn" onclick="copyURL()"><img src="./assets/share.png" alt="Share" class="icon"></button>
+  <button style="right: 90px;"
+   id="discordBtn" onclick='location.assign("https://discordapp.com/users/ecl24")'><img src="./assets/discord.webp" alt="Discord" class="icon"></button>
+<canvas id="canvas"></canvas>
+<img src="./assets/explosion2.gif" class="bg-exp">
+<audio id="sound" src="./assets/sound.mp3" loop></audio>
+</div>
+
+<script>
+var btn = document.getElementById('startBtn');
+var mainUi = document.getElementById('main-ui');
+ var loader = document.getElementById('loader');
+ var chaosContainer = document.getElementById('chaos-container');
+var audio = document.getElementById('sound');
+  var canvas = document.getElementById('canvas');
+var ctx = canvas.getContext('2d');
+
+
+async function copyURL() {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    
+    alert('URL copied to clipboard!');
+  } catch (err) {
+    console.error('Failed to copy: ', err);
+  }
+}
+function resize() {
+canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+btn.addEventListener('click', function() {
+mainUi.style.display = 'none';
+loader.style.display = 'flex';
+
+setTimeout(function() {
+loader.style.display = 'none';
+ chaosContainer.style.display = 'block';
+
+
+var el = document.documentElement;
+if(el.requestFullscreen) {
+el.requestFullscreen();
+} else if(el.webkitRequestFullscreen) {
+el.webkitRequestFullscreen();
+}
+
+audio.play().catch(function(){});
+startPrank();
+}, 2500);
+});
+
+function startPrank() {
+setInterval(function() {
+ctx.fillStyle = 'rgb(' + Math.floor(Math.random()*255) + ',' + Math.floor(Math.random()*255) + ',' + Math.floor(Math.random()*255) + ')';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+}, 50);
+
+var dogeX = 50;
+ var dogeY = 50;
+setInterval(function() {
+var box = document.createElement('img');
+box.src = './assets/doge.png';
+box.className = 'doge-msg';
+box.style.left = dogeX + 'px';
+box.style.top = dogeY + 'px';
+box.style.width = '250px';
+box.style.height = '250px';
+chaosContainer.appendChild(box);
+
+dogeX = (dogeX + 30) % (window.innerWidth - 300);
+dogeY = (dogeY + 30) % (window.innerHeight - 150);
+}, 200);
+
+var rick = document.createElement('img');
+rick.src = './assets/rickroll-roll.gif';
+rick.className = 'rickroll-img';
+chaosContainer.appendChild(rick);
+
+setInterval(function() {
+rick.style.left = Math.random() * (window.innerWidth - 250) + 'px';
+rick.style.top = Math.random() * (window.innerHeight - 250) + 'px';
+}, 600);
+
+setInterval(function() {
+var exp = document.createElement('img');
+exp.src = './assets/explosion1.gif' ;
+exp.className = 'exp-pop';
+exp.style.left = Math.random() * window.innerWidth + 'px';
+exp.style.top = Math.random() * window.innerHeight + 'px';
+chaosContainer.appendChild(exp);
+
+setTimeout(function() {
+exp.remove();
+}, 1000);
+}, 300);
+setInterval(function() {
+var exp = document.createElement('img');
+exp.src = './assets/amongus.gif' ;
+exp.className = 'exp-pop';
+exp.style.left = Math.random() * window.innerWidth + 'px';
+exp.style.top = Math.random() * window.innerHeight + 'px';
+chaosContainer.appendChild(exp);
+
+setTimeout(function() {
+exp.remove();
+}, 1000);
+}, 300);
+}
+
+document.addEventListener('fullscreenchange', handleExit);
+document.addEventListener('webkitfullscreenchange', handleExit);
+
+function handleExit() {
+if (!document.fullscreenElement && !document.webkitFullscreenElement && chaosContainer.style.display === 'block') {
+alert("do you really want to escape?");
+var el = document.documentElement;
+if(el.requestFullscreen) {
+el.requestFullscreen();
+} else if(el.webkitRequestFullscreen) {
+el.webkitRequestFullscreen();
+}
+}
+}
+
+window.addEventListener('beforeunload', function (e) {
+e.preventDefault();
+e.returnValue = 'closing you coward?';
+return e.returnValue;
+});
+</script>
+</body>
+</html>
